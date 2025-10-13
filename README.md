@@ -7,7 +7,7 @@ A modern, AI-powered library management platform that unifies book catalog manag
 ## 📁 Complete Project Structure
 
 ```
-library-booking-system/
+online-booking-system-for-libraries/
 │
 ├── backend/                          # FastAPI Backend
 │   ├── app/
@@ -131,7 +131,7 @@ library-booking-system/
 
 ```bash
 git clone <repository-url>
-cd library-booking-system
+cd online-booking-system-for-libraries
 ```
 
 #### 2️⃣ Backend Setup
@@ -153,9 +153,15 @@ source venv/bin/activate
 pip install -r requirements.txt
 
 # Create .env file
+# On Windows:
+copy .env.example .env
+# On macOS/Linux:
 cp .env.example .env
 
 # Edit .env file with your settings (see Configuration section)
+# On Windows:
+notepad .env
+# On macOS/Linux:
 nano .env  # or use your preferred editor
 ```
 
@@ -169,8 +175,8 @@ python -m app.seed.seed_data
 **This creates:**
 - **Admin user**: `admin@example.com` / `adminpass` (Balance: $1,000)
 - **Demo user**: `demo@example.com` / `demopass` (Balance: $100)
-- **8 sample books** (Clean Code, The Pragmatic Programmer, 1984, etc.)
-- **5 sample resources** (Conference rooms, study rooms, reading desks, equipment)
+- **10 sample books** (Clean Code, The Pragmatic Programmer, 1984, etc.)
+- **10 sample resources** (Conference rooms, study rooms, reading desks, equipment)
 
 #### 4️⃣ Start Backend Server
 
@@ -194,10 +200,16 @@ cd frontend
 npm install
 
 # Create .env file
+# On Windows:
+copy .env.example .env
+# On macOS/Linux:
 cp .env.example .env
 
 # Edit .env file (usually just needs backend URL)
-nano .env
+# On Windows:
+notepad .env
+# On macOS/Linux:
+nano .env  # or use your preferred editor
 ```
 
 #### 6️⃣ Start Frontend Server
@@ -267,8 +279,8 @@ For offline testing without database calls, configure mock mode:
 
 ```python
 # In backend/app/agents/tools.py
-MOCK_MODE = True   # Use in-memory mock data (default)
-MOCK_MODE = False  # Use real database
+MOCK_MODE = True   # Use in-memory mock data 
+MOCK_MODE = False  # Use real database (default)
 ```
 
 **Mock Mode Includes:**
